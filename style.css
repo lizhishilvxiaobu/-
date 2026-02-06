@@ -1,0 +1,342 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background-color: #f0f2f5; /* 网页常用浅灰背景 */
+    color: #333;
+    height: 100vh;
+    overflow: hidden; /* 防止页面滚动 */
+}
+
+#app-container {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* 侧边栏样式 */
+aside {
+    width: 250px;
+    background-color: #fff;
+    border-right: 1px solid #ddd;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    z-index: 20;
+}
+
+#right-sidebar {
+    border-right: none;
+    border-left: 1px solid #ddd;
+}
+
+.sidebar-content h2 {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    color: #1a1a1a;
+    border-bottom: 2px solid #ff4757;
+    padding-bottom: 10px;
+    display: inline-block;
+}
+
+/* 中间主内容区 */
+#main-content {
+    flex: 1;
+    background-color: #000; /* 视频背景保持黑色 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+#video-wrapper {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    max-width: 100%; /* 限制最大宽度，或者让它自适应 */
+}
+
+#main-video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* 视频上的文字层 */
+#video-text-overlay {
+    position: absolute;
+    color: yellow;
+    background-color: white;
+    font-family: "KaiTi", "STKaiti", "楷体", serif;
+    font-weight: bold;
+    pointer-events: none;
+    z-index: 5; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform-origin: top left;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+/* 交互层覆盖 */
+#overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+/* 按钮通用样式 */
+.btn {
+    pointer-events: auto;
+    padding: 10px 20px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    background-color: #fff;
+    color: #333;
+    transition: transform 0.2s, background-color 0.2s;
+    margin: 10px;
+    font-weight: bold;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    background-color: #f0f0f0;
+}
+
+.primary-btn {
+    background-color: #ff4757;
+    color: white;
+    font-size: 1.5rem;
+    padding: 15px 40px;
+    box-shadow: 0 4px 15px rgba(255, 71, 87, 0.4);
+}
+
+.primary-btn:hover {
+    background-color: #ff6b81;
+}
+
+.sm-btn {
+    font-size: 0.8rem;
+    padding: 5px 10px;
+    margin: 5px 0;
+    background-color: #eee;
+}
+
+/* 结局选择容器 */
+#choice-container {
+    pointer-events: auto;
+    background-color: rgba(0,0,0,0.8);
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(5px);
+}
+
+.pay-hint {
+    color: #fff;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.choice-btn {
+    display: block;
+    width: 250px; /* 稍微宽一点以容纳价格标签 */
+    margin: 10px auto;
+    background-color: rgba(255, 255, 255, 0.95);
+    text-align: left;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.choice-btn.locked {
+    border-left: 5px solid #ff4757; /* 锁定状态 */
+}
+
+.choice-btn.unlocked {
+    border-left: 5px solid #2ed573; /* 解锁状态 */
+    background-color: #fff;
+}
+
+.price-tag {
+    font-size: 0.8rem;
+    color: #666;
+    background: #eee;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* 钱包样式 */
+.wallet-btn {
+    width: 100%;
+    background-color: #2ed573;
+    color: white;
+    margin: 0;
+    margin-bottom: 15px;
+}
+
+.wallet-btn:hover {
+    background-color: #26af61;
+}
+
+#wallet-info {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #eee;
+    font-size: 0.9rem;
+}
+
+#wallet-info p {
+    margin-bottom: 8px;
+    word-break: break-all;
+}
+
+.wallet-type-display {
+    color: #666;
+    font-size: 0.8rem;
+    font-style: italic;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #ccc;
+    margin-right: 5px;
+}
+
+.status-dot.online {
+    background-color: #2ed573;
+}
+
+.payment-info {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.payment-info h3 {
+    font-size: 1rem;
+    margin-bottom: 10px;
+}
+
+.payment-info p {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+#token-price {
+    color: #ff4757;
+    font-weight: bold;
+}
+
+/* 模态框样式 */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+
+.modal-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    width: 300px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.modal-content h3 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.wallet-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.wallet-option-btn {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.2s;
+}
+
+.wallet-option-btn:hover {
+    background-color: #f8f9fa;
+    border-color: #ddd;
+    transform: translateX(5px);
+}
+
+.wallet-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    margin-right: 10px;
+    display: inline-block;
+}
+
+/* 响应式调整 */
+@media (max-width: 900px) {
+    #app-container {
+        flex-direction: column;
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+    }
+
+    aside {
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+    }
+
+    #main-content {
+        height: 60vh; /* 移动端视频高度 */
+    }
+}

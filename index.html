@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>十秒视频交互 - Web3版</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- 引入 ethers.js 用于 Web3 交互 -->
+    <script src="https://cdn.ethers.io/lib/ethers-5.2.umd.min.js" type="application/javascript"></script>
+</head>
+<body>
+    <div id="app-container">
+        <!-- 左侧栏目 -->
+        <aside id="left-sidebar">
+            <div class="sidebar-content">
+                <h2>功能区 (左)</h2>
+                <p>暂无内容</p>
+            </div>
+        </aside>
+
+        <!-- 中间视频区 -->
+        <main id="main-content">
+            <div id="video-wrapper">
+                <video id="main-video" playsinline webkit-playsinline>
+                    <source src="1290752705-1-192.mp4" type="video/mp4">
+                    您的浏览器不支持视频播放。
+                </video>
+
+                <!-- 视频上的文字 -->
+                <div id="video-text-overlay" class="hidden">战壕励志师吕小布</div>
+
+                <!-- 交互层 -->
+                <div id="overlay">
+                    <!-- 开始按钮 -->
+                    <button id="start-btn" class="btn primary-btn">开始体验</button>
+
+                    <!-- 结局选择按钮 (22秒时出现) -->
+                    <div id="choice-container" class="hidden">
+                        <p class="pay-hint">请先连接钱包并支付观看完整结局</p>
+                        <button class="btn choice-btn locked" data-type="maifei">
+                            卖飞篇 <span class="price-tag">(需支付)</span>
+                        </button>
+                        <button class="btn choice-btn locked" data-type="takong">
+                            踏空篇 <span class="price-tag">(需支付)</span>
+                        </button>
+                        <button class="btn choice-btn locked" data-type="gerou">
+                            割肉篇 <span class="price-tag">(需支付)</span>
+                        </button>
+                    </div>
+
+                    <!-- 重播按钮 -->
+                    <button id="replay-btn" class="btn hidden">再玩一次</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- 右侧栏目 -->
+        <aside id="right-sidebar">
+            <div class="sidebar-content">
+                <h2>Web3 钱包</h2>
+                <div id="wallet-section">
+                    <button id="connect-wallet-btn" class="btn wallet-btn">连接钱包</button>
+                    <div id="wallet-info" class="hidden">
+                        <p>状态: <span class="status-dot online"></span> 已连接</p>
+                        <p class="address-display" id="wallet-address">0x...</p>
+                        <p class="network-display" id="network-name">检测网络...</p>
+                        <p class="wallet-type-display" id="wallet-type">MetaMask</p>
+                        <button id="disconnect-btn" class="btn sm-btn">断开连接</button>
+                    </div>
+                </div>
+                
+                <div class="payment-info">
+                    <h3>购买说明</h3>
+                    <p>观看后续内容需要使用 BNB Chain 上的代币支付。</p>
+                    <p>当前代币: <span id="token-symbol">TEST</span></p>
+                    <p>价格: <span id="token-price">10</span> / 部</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 钱包选择弹窗 -->
+        <div id="wallet-modal" class="modal hidden">
+            <div class="modal-content">
+                <h3>选择钱包</h3>
+                <div class="wallet-options">
+                    <button class="wallet-option-btn" data-wallet="metamask">
+                        <span class="wallet-icon" style="background-color: #f6851b;"></span>
+                        MetaMask
+                    </button>
+                    <button class="wallet-option-btn" data-wallet="okx">
+                        <span class="wallet-icon" style="background-color: #000;"></span>
+                        OKX Wallet
+                    </button>
+                    <button class="wallet-option-btn" data-wallet="binance">
+                        <span class="wallet-icon" style="background-color: #F0B90B;"></span>
+                        Binance Wallet
+                    </button>
+                </div>
+                <button id="close-modal-btn" class="btn">取消</button>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
