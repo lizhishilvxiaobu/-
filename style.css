@@ -1,89 +1,111 @@
+:root {
+    --bg-color: #0a0a0a;
+    --text-primary: #ffffff;
+    --text-secondary: #888888;
+    --accent-color: #ffd700; /* 金色 */
+    --accent-hover: #ffed4a;
+    --danger-color: #ff4d4f;
+    --success-color: #52c41a;
+    --panel-bg: rgba(255, 255, 255, 0.03);
+    --panel-border: rgba(255, 255, 255, 0.08);
+    --glass-bg: rgba(0, 0, 0, 0.7);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    outline: none;
 }
 
 body {
-    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    background-color: #f0f2f5; /* 网页常用浅灰背景 */
-    color: #333;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
     height: 100vh;
-    overflow: hidden; /* 防止页面滚动 */
+    overflow: hidden;
+    line-height: 1.6;
 }
 
 #app-container {
     display: flex;
     width: 100vw;
     height: 100vh;
+    background: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #000000 100%);
 }
 
-/* 侧边栏样式 */
+/* 侧边栏通用样式 */
 aside {
-    width: 250px;
-    background-color: #fff;
-    border-right: 1px solid #ddd;
-    padding: 20px;
+    width: 320px;
+    background: var(--panel-bg);
+    border-right: 1px solid var(--panel-border);
+    padding: 40px 30px;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     z-index: 20;
+    transition: var(--transition);
 }
 
 #right-sidebar {
     border-right: none;
-    border-left: 1px solid #ddd;
+    border-left: 1px solid var(--panel-border);
 }
 
 .sidebar-content h2 {
-    font-size: 1.2rem;
-    margin-bottom: 20px;
-    color: #1a1a1a;
-    border-bottom: 2px solid #ff4757;
-    padding-bottom: 10px;
-    display: inline-block;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+    color: var(--text-secondary);
+    font-weight: 600;
+    border-bottom: 1px solid var(--panel-border);
+    padding-bottom: 15px;
 }
 
 /* 中间主内容区 */
 #main-content {
     flex: 1;
-    background-color: #000; /* 视频背景保持黑色 */
+    position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
-    position: relative;
-    overflow: hidden;
+    background: #000;
+    box-shadow: 0 0 50px rgba(0,0,0,0.5);
+    z-index: 10;
 }
 
 #video-wrapper {
     width: 100%;
     height: 100%;
     position: relative;
-    max-width: 100%; /* 限制最大宽度，或者让它自适应 */
 }
 
 #main-video {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    display: block;
 }
 
 /* 视频上的文字层 */
 #video-text-overlay {
     position: absolute;
-    color: yellow;
-    background-color: white;
+    color: #000;
+    background-color: rgba(255, 255, 255, 0.9);
     font-family: "KaiTi", "STKaiti", "楷体", serif;
-    font-weight: bold;
+    font-weight: 900;
     pointer-events: none;
-    z-index: 5; 
+    z-index: 5;
     display: flex;
     align-items: center;
     justify-content: center;
     transform-origin: top left;
     white-space: nowrap;
     overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.5);
 }
 
 /* 交互层覆盖 */
@@ -101,226 +123,252 @@ aside {
     z-index: 10;
 }
 
-/* 按钮通用样式 */
+/* 按钮样式重构 */
 .btn {
     pointer-events: auto;
-    padding: 10px 20px;
+    padding: 12px 24px;
     font-size: 1rem;
-    border: none;
-    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
     cursor: pointer;
-    background-color: #fff;
-    color: #333;
-    transition: transform 0.2s, background-color 0.2s;
-    margin: 10px;
-    font-weight: bold;
+    background: rgba(255,255,255,0.05);
+    color: var(--text-primary);
+    transition: var(--transition);
+    font-weight: 500;
+    backdrop-filter: blur(5px);
 }
 
 .btn:hover {
-    transform: scale(1.05);
-    background-color: #f0f0f0;
+    background: rgba(255,255,255,0.15);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    border-color: rgba(255,255,255,0.4);
 }
 
 .primary-btn {
-    background-color: #ff4757;
-    color: white;
-    font-size: 1.5rem;
-    padding: 15px 40px;
-    box-shadow: 0 4px 15px rgba(255, 71, 87, 0.4);
+    background: var(--text-primary);
+    color: #000;
+    font-size: 1.2rem;
+    padding: 16px 48px;
+    border: none;
+    font-weight: 700;
+    letter-spacing: 1px;
 }
 
 .primary-btn:hover {
-    background-color: #ff6b81;
+    background: #e0e0e0;
+    transform: scale(1.02);
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+}
+
+/* 钱包区域 */
+.wallet-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--accent-color), #f59e0b);
+    color: #000;
+    border: none;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.wallet-btn:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 20px rgba(255, 215, 0, 0.2);
+}
+
+#wallet-info {
+    background: rgba(255,255,255,0.05);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--panel-border);
+    font-size: 0.9rem;
+}
+
+#wallet-info p {
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-secondary);
+}
+
+#wallet-info span, #wallet-info .address-display {
+    color: var(--text-primary);
+    font-family: monospace;
+}
+
+.status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--success-color);
+    box-shadow: 0 0 8px var(--success-color);
 }
 
 .sm-btn {
+    width: 100%;
+    margin-top: 10px;
     font-size: 0.8rem;
-    padding: 5px 10px;
-    margin: 5px 0;
-    background-color: #eee;
+    padding: 8px;
+    border: 1px solid var(--danger-color);
+    color: var(--danger-color);
+    background: transparent;
 }
 
-/* 结局选择容器 */
+.sm-btn:hover {
+    background: var(--danger-color);
+    color: white;
+}
+
+/* 结局选择卡片 */
 #choice-container {
     pointer-events: auto;
-    background-color: rgba(0,0,0,0.8);
+    background: rgba(0, 0, 0, 0.85);
     width: 100%;
     height: 100%;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    backdrop-filter: blur(5px);
+    backdrop-filter: blur(20px);
 }
 
 .pay-hint {
-    color: #fff;
-    margin-bottom: 20px;
+    color: var(--text-secondary);
+    margin-bottom: 40px;
     font-size: 1.1rem;
-    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    letter-spacing: 1px;
+    text-transform: uppercase;
 }
 
 .choice-btn {
-    display: block;
-    width: 250px; /* 稍微宽一点以容纳价格标签 */
-    margin: 10px auto;
-    background-color: rgba(255, 255, 255, 0.95);
+    width: 300px;
+    margin: 15px auto;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--panel-border);
     text-align: left;
-    padding: 15px 20px;
+    padding: 20px 25px;
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    color: var(--text-secondary);
+}
+
+.choice-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-primary);
+    border-color: rgba(255, 255, 255, 0.2);
 }
 
 .choice-btn.locked {
-    border-left: 5px solid #ff4757; /* 锁定状态 */
+    border-left: 3px solid var(--danger-color);
 }
 
 .choice-btn.unlocked {
-    border-left: 5px solid #2ed573; /* 解锁状态 */
-    background-color: #fff;
+    border-left: 3px solid var(--success-color);
+    background: rgba(82, 196, 26, 0.1);
 }
 
 .price-tag {
-    font-size: 0.8rem;
-    color: #666;
-    background: #eee;
-    padding: 2px 6px;
+    font-size: 0.75rem;
+    background: rgba(255,255,255,0.1);
+    padding: 4px 8px;
     border-radius: 4px;
+    color: var(--accent-color);
 }
 
-.hidden {
-    display: none !important;
-}
-
-/* 钱包样式 */
-.wallet-btn {
-    width: 100%;
-    background-color: #2ed573;
-    color: white;
-    margin: 0;
-    margin-bottom: 15px;
-}
-
-.wallet-btn:hover {
-    background-color: #26af61;
-}
-
-#wallet-info {
-    background: #f8f9fa;
-    padding: 15px;
-    border-radius: 8px;
-    border: 1px solid #eee;
-    font-size: 0.9rem;
-}
-
-#wallet-info p {
-    margin-bottom: 8px;
-    word-break: break-all;
-}
-
-.wallet-type-display {
-    color: #666;
-    font-size: 0.8rem;
-    font-style: italic;
-}
-
-.status-dot {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background-color: #ccc;
-    margin-right: 5px;
-}
-
-.status-dot.online {
-    background-color: #2ed573;
+.choice-btn.unlocked .price-tag {
+    color: var(--success-color);
+    background: rgba(82, 196, 26, 0.2);
 }
 
 .payment-info {
-    margin-top: 30px;
+    margin-top: auto; /* 推到底部 */
     padding-top: 20px;
-    border-top: 1px solid #eee;
+    border-top: 1px solid var(--panel-border);
 }
 
 .payment-info h3 {
-    font-size: 1rem;
-    margin-bottom: 10px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
 .payment-info p {
     font-size: 0.9rem;
-    color: #666;
-    margin-bottom: 5px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
 }
 
 #token-price {
-    color: #ff4757;
-    font-weight: bold;
+    color: var(--accent-color);
+    font-weight: 700;
+    font-family: monospace;
+    font-size: 1.1rem;
 }
 
-/* 模态框样式 */
+/* 模态框 */
 .modal {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.5);
+    background: rgba(0, 0, 0, 0.9);
     display: flex;
     justify-content: center;
     align-items: center;
     z-index: 100;
+    backdrop-filter: blur(10px);
 }
 
 .modal-content {
-    background-color: white;
-    padding: 30px;
-    border-radius: 10px;
-    width: 300px;
+    background: #1a1a1a;
+    padding: 40px;
+    border-radius: 20px;
+    width: 360px;
     text-align: center;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    border: 1px solid var(--panel-border);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
 }
 
 .modal-content h3 {
-    margin-bottom: 20px;
-    color: #333;
-}
-
-.wallet-options {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-bottom: 20px;
+    margin-bottom: 30px;
+    color: var(--text-primary);
+    font-size: 1.2rem;
 }
 
 .wallet-option-btn {
     display: flex;
     align-items: center;
-    padding: 12px;
-    border: 1px solid #eee;
-    border-radius: 8px;
-    background: white;
+    width: 100%;
+    padding: 15px 20px;
+    margin-bottom: 12px;
+    border: 1px solid var(--panel-border);
+    border-radius: 12px;
+    background: rgba(255,255,255,0.03);
     cursor: pointer;
     font-size: 1rem;
-    transition: all 0.2s;
+    color: var(--text-primary);
+    transition: var(--transition);
 }
 
 .wallet-option-btn:hover {
-    background-color: #f8f9fa;
-    border-color: #ddd;
-    transform: translateX(5px);
+    background: rgba(255,255,255,0.08);
+    border-color: var(--accent-color);
+    transform: translateY(-2px);
 }
 
-.wallet-icon {
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    margin-right: 10px;
-    display: inline-block;
+.hidden {
+    display: none !important;
 }
 
-/* 响应式调整 */
+/* 移动端适配 */
 @media (max-width: 900px) {
     #app-container {
         flex-direction: column;
@@ -331,12 +379,15 @@ aside {
 
     aside {
         width: 100%;
-        height: auto;
-        border-right: none;
-        border-bottom: 1px solid #ddd;
+        padding: 20px;
+        background: #000;
+    }
+
+    #left-sidebar {
+        display: none; /* 移动端隐藏左侧空栏目 */
     }
 
     #main-content {
-        height: 60vh; /* 移动端视频高度 */
+        height: 60vh;
     }
 }

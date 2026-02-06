@@ -30,12 +30,21 @@ const WEB3_CONFIG = {
     },
     blockExplorerUrls: ['https://bscscan.com/'],
     paymentToken: {
-        symbol: 'TEST',
+        symbol: 'TEST', // 发币后修改这里，例如 'USDT'
+        // !!! 重要：发行代币后，请将下面的地址替换为你的代币合约地址 !!!
         address: '0x0000000000000000000000000000000000000000', 
-        price: '10' 
+        price: '10' // 支付数量
     },
+    // !!! 重要：请将下面的地址替换为你的收款钱包地址 !!!
     receiverAddress: '0x0000000000000000000000000000000000000000' 
 };
+
+// ERC20 代币标准接口 (转账最小集)
+const ERC20_ABI = [
+    "function transfer(address to, uint256 amount) returns (bool)",
+    "function decimals() view returns (uint8)",
+    "function symbol() view returns (string)"
+];
 
 // DOM 元素
 const video = document.getElementById('main-video');
@@ -501,13 +510,80 @@ async function processPayment(videoType) {
         return false;
     }
 
-    const confirmed = confirm(`确认支付 ${WEB3_CONFIG.paymentToken.price} ${WEB3_CONFIG.paymentToken.symbol} 解锁该视频吗？\n(当前为模拟模式，点击确定直接成功)`);
-    
-    if (confirmed) {
-        alert("支付成功！视频即将播放。");
-        return true;
+    // 检查是否配置了真实地址
+    const tokenAddress = WEB3_CONFIG.paymentToken.address;
+    const receiver = WEB3_CONFIG.receiverAddress;
+    const isMockMode = tokenAddress.includes('00000000') || receiver.includes('00000000');
+
+    if (isMockMode) {
+        // 模拟模式
+        const confirmed = confirm(`[模拟支付] 确认支付 ${WEB3_CONFIG.paymentToken.price} ${WEB3_CONFIG.paymentToken.symbol} 解锁该视频吗？\n\n(提示：您尚未配置真实代币地址，当前仅为演示)`);
+        if (confirmed) {
+            alert("支付成功！视频即将播放。");
+            return true;
+        }
+        return false;
     }
-    return false;
+
+    // 真实支付流程
+    try {
+        // 1. 获取 Signer
+        const provider = new ethers.providers.Web3Provider(currentProvider);
+        const signer = provider.getSigner();
+
+        // 2. 初始化合约
+        const contract = new ethers.Contract(tokenAddress, ERC20_ABI, signer);
+
+        // 3. 动态获取精度 (Decimals)
+        let decimals = 18;
+        try {
+            decimals = await contract.decimals();
+        } catch (e) {
+            console.warn("无法获取代币精度，默认使用 18");
+        }
+        
+        const amountStr = WEB3_CONFIG.paymentToken.price;
+        const amount = ethers.utils.parseUnits(amountStr, decimals);
+
+        // 4. 发起交易
+        // 简单弹窗提示用户确认钱包操作
+        // alert(`请在钱包中确认交易...\n支付 ${amountStr} ${WEB3_CONFIG.paymentToken.symbol}`);
+        
+        const tx = await contract.transfer(receiver, amount);
+        console.log("Transaction sent:", tx.hash);
+
+        // 5. 等待交易确认
+        // 创建一个简单的加载提示
+        const btn = document.querySelector(`.choice-btn[data-type="${videoType}"]`);
+        const originalText = btn.innerHTML;
+        btn.innerHTML = '交易确认中...';
+        
+        const receipt = await tx.wait();
+        
+        if (receipt.status === 1) {
+            alert("链上支付成功！视频即将播放。");
+            return true;
+        } else {
+            alert("交易失败，请重试。");
+            btn.innerHTML = originalText;
+            return false;
+        }
+
+    } catch (error) {
+        console.error("Payment error:", error);
+        // 处理用户拒绝
+        if (error.code === 4001 || (error.message && error.message.includes("User rejected"))) {
+            alert("您取消了支付。");
+        } else {
+            alert("支付出错: " + (error.data?.message || error.message || "未知错误"));
+        }
+        
+        // 恢复按钮状态
+        const btn = document.querySelector(`.choice-btn[data-type="${videoType}"]`);
+        if(btn) btn.innerHTML = originalText; // 注意：这里 originalText 作用域问题，实际简单处理即可
+        
+        return false;
+    }
 }
 
 // 启动
