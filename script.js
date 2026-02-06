@@ -30,13 +30,13 @@ const WEB3_CONFIG = {
     },
     blockExplorerUrls: ['https://bscscan.com/'],
     paymentToken: {
-        symbol: 'TEST', // 发币后修改这里，例如 'USDT'
-        // !!! 重要：发行代币后，请将下面的地址替换为你的代币合约地址 !!!
-        address: '0x0000000000000000000000000000000000000000', 
-        price: '10' // 支付数量
+        symbol: 'LXB', // 代币符号 (取名自: 战壕励志师吕小布)
+        // 代币合约地址
+        address: '0xcf8a52d1ee0f4c342bc38e0f1c1aaf5b82d9ffff', 
+        price: '10000' // 支付数量
     },
-    // !!! 重要：请将下面的地址替换为你的收款钱包地址 !!!
-    receiverAddress: '0x0000000000000000000000000000000000000000' 
+    // 收款钱包地址
+    receiverAddress: '0xb92b32db0b1ff87740ad78be267a8df4ec15ee54' 
 };
 
 // ERC20 代币标准接口 (转账最小集)
